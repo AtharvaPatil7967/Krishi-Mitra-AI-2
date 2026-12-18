@@ -1,0 +1,13 @@
+{
+  "pv_revision": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+  "hf_revision": "9e97599868962bd0079b8db4b7f1efa9185fa1e7",
+  "plantdoc_revision": "5467f6012d78d1c446145d5f582da6096f852ae8",
+  "attribution": {
+    "PlantVillage": "Hughes and Salathe; Mohanty, Hughes and Salathe (2016), DOI 10.3389/fpls.2016.01419",
+    "PlantDoc": "Singh et al. (2020), DOI 10.1145/3371158.3371196"
+  },
+  "licenses": {
+    "PlantVillage": "CC BY-SA 3.0, including trained algorithms per https://arxiv.org/pdf/1511.08060",
+    "PlantDoc": "CC BY 4.0, publisher LICENSE.txt"
+  }
+}

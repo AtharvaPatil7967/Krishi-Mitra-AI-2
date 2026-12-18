@@ -1,0 +1,7 @@
+# Phase C data quality
+
+The retained historical import comprises 12,214 accepted 2023 rows, 12,222 from 2024, 10,007 from 2025 and 1,036 from the 2026 file. Its recorded reject, duplicate and conflict counts are zero for the selected archive. These are historic import results, not official-feed metrics. [Historical quality report](DATA_QUALITY_REPORT.md)
+
+No actual official rows were retrieved for validation. New accepted rows are zero. Rejections, missing fields, duplicates, revisions and quarantine rates for official data cannot be estimated without a valid payload.
+
+The operator staging ledger requires approved exact identity, explicit units, finite positive Decimal prices, minimum ≤ modal ≤ maximum, an IST observation date no later than retrieval, a plausible source vintage, and the receipt hash. It keeps source values and a separately normalized modal per quintal. Optional provider IDs, arrivals and revisions can remain on the review record. A fixed conservative outlier limit calls for review. Conflicting rows in one batch, future reports, stale corrections and malformed rows roll back together. Retain rejected raw receipts separately under private custody for triage. The synthetic tests exercise bad units, missing and mismatched identities, future/malformed dates, ordering, exact duplicates, revisions and rollback. [Ingestion architecture](ENHANCEMENT_C_INGESTION_ARCHITECTURE.md)

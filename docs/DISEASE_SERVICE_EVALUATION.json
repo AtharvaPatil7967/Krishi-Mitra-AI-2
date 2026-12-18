@@ -1,0 +1,26 @@
+{
+  "policy": "Actual API service with caller-provided correct crop for supported images, optional crop absent for unknown crops; confidence, training-derived quality bound and crop-consistency gates; no retuning",
+  "results": {
+    "unsupported_test": {
+      "n": 48,
+      "accepted": 12,
+      "correct": 0,
+      "coverage": 0.25,
+      "selective_accuracy": 0.0
+    },
+    "test": {
+      "n": 344,
+      "accepted": 278,
+      "correct": 275,
+      "coverage": 0.8081395348837209,
+      "selective_accuracy": 0.9892086330935251
+    },
+    "external": {
+      "n": 44,
+      "accepted": 22,
+      "correct": 13,
+      "coverage": 0.5,
+      "selective_accuracy": 0.5909090909090909
+    }
+  }
+}

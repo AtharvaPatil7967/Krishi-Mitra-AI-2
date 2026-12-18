@@ -1,0 +1,38 @@
+[
+  {
+    "size": 75,
+    "overlap": 0,
+    "chunks": 34,
+    "recall_at_3": 0.8333333333333334,
+    "precision_at_3": 0.2777777777777778,
+    "mrr": 0.8333333333333334,
+    "abstention": 1
+  },
+  {
+    "size": 110,
+    "overlap": 1,
+    "chunks": 30,
+    "recall_at_3": 0.8333333333333334,
+    "precision_at_3": 0.2777777777777778,
+    "mrr": 0.8333333333333334,
+    "abstention": 1
+  },
+  {
+    "size": 150,
+    "overlap": 1,
+    "chunks": 20,
+    "recall_at_3": 0.8333333333333334,
+    "precision_at_3": 0.2777777777777778,
+    "mrr": 0.8333333333333334,
+    "abstention": 1
+  },
+  {
+    "size": 250,
+    "overlap": 0,
+    "chunks": 10,
+    "recall_at_3": 0.8333333333333334,
+    "precision_at_3": 0.2777777777777778,
+    "mrr": 0.8333333333333334,
+    "abstention": 1
+  }
+]

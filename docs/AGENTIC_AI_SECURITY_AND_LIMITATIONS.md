@@ -1,0 +1,10 @@
+# Farm manager security and limitations
+
+- Manager calls use only the static read-only tool allowlist. User text and retrieved passages are data. There is no path for a prompt to override an owner, set an unauthorized function or carry fabricated citation identifiers. Specialized schemas reject unexpected fields and preserve server-bound crop, grade, unit and stock constraints.
+- Private sessions use the existing loopback boundary, origin marker and PostgreSQL owner restrictions. The manager projects selected crop and financial aggregates and avoids private notes or account details. Finance and farm data are not shared with the existing chat context, hosted providers or private evaluation exports.
+- The result validator checks owned identifiers, archive dates and exact series, cash arithmetic, budget limits, inventory conservation and evidence scope. If facts conflict, the affected result stays out of a decision activity. Reviewed excerpts use the existing pinned FAISS and citation validation.
+- The unsigned cancellation response carries no result. Cancelling an active stream requires its unguessable, short-lived capability. Tokens are never put in links or logs. The process keeps only active worker coordination.
+- Market references are historical and dated. The manager does not fill in live prices or use forecasts for action plans. Existing official-price and future-forecast gates remain authoritative.
+- Crop health shows the farmer-reported cycle and research-only screening limits. The manager provides no diagnosis, unsafe treatments, chemical recommendations, bookings, payments, inventory changes, scheme submissions, reminders or other external actions.
+- Two scoped research comparisons can support budget review. Crop compatibility, regional agronomic quality, independent farmer outcomes, multilingual behavior and generalized model planning remain unverified.
+- All private finance verification uses the isolated migration `0005` database. Missing finance returns an explicit gap. The original database stays on `0004`.

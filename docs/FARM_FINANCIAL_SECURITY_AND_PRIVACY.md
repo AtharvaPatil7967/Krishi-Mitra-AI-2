@@ -1,0 +1,7 @@
+# Financial security and privacy
+
+Trusted loopback access uses the existing farm cookie, same-origin checks, request bounds and database role. Server-side ownership comes from the authenticated session. Forced PostgreSQL row-level policy and composite foreign keys apply to every financial table. The runtime cannot update or delete finance rows. Financial values and actions never appear in public evaluation artifacts or assistant inputs. No financial export route is exposed. [Farm authentication](FARM_AUTHENTICATION_AND_AUTHORIZATION.md)
+
+Optional notes and buyer labels exist to help farmers identify their own entries. Keep personal identifiers, bank account details and payment credentials out of these fields. Expense corrections, budget revisions and payment reversals create retained audit records. Harvest, opening stock, losses and sales are immutable in this slice. Archived crop cycles support history and scenarios with ledger writes disabled. The local dataset and its protected backups require controlled access and a retention policy before release.
+
+Synthetic records belong in the isolated test database and the restricted performance package. The private operator viewer uses aggregate tests and timings. A production rollout requires account recovery, distributed abuse controls, retention and deletion rules for all revisions and backups, owner access and export workflows, and independent usability testing.

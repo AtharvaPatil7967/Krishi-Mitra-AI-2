@@ -1,0 +1,94 @@
+name: km-disposable
+x-private: &private
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=128m,mode=1777"]
+  restart: "on-failure:2"
+  stop_grace_period: 35s
+  pull_policy: never
+  pids_limit: 160
+services:
+  database:
+    <<: *private
+    image: ${POSTGRES_IMAGE:?approved local PostgreSQL 16 digest required}
+    user: postgres
+    entrypoint: ["postgres"]
+    command: ["-D","/var/lib/postgresql/data","-k","/tmp","-h","127.0.0.1","-p","55439"]
+    networks: [isolated]
+    ports: ["127.0.0.1:18443:18443","127.0.0.1:18080:18080"]
+    volumes: ["disposable:/var/lib/postgresql/data"]
+    mem_limit: 1536m
+    cpus: 1.25
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-p","55439","-d","km_rehearsal","-U","km_runtime"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+  api:
+    <<: *private
+    image: km-api:${RELEASE_ID:?local version required}
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      network: none
+      args:
+        CPU_BASE: ${CPU_BASE:?digest required}
+      additional_contexts:
+        dependencies: ${LINUX_WHEELS:?approved private Linux wheelhouse required}
+    network_mode: service:database
+    depends_on:
+      database: {condition: service_healthy}
+    volumes:
+      - type: bind
+        source: ${PACKAGE_DIR:?verified serving package only}
+        target: /package
+        read_only: true
+        bind: {create_host_path: false}
+    secrets: [runtime]
+    environment:
+      KM_CLUSTER_ID: ${KM_CLUSTER_ID:?disposable system identifier required}
+      KM_RELEASE_SHA256: ${KM_RELEASE_SHA256:?pin required}
+      KM_TRUSTED_HOSTS: '["127.0.0.1"]'
+      KM_DOCS_ENABLED: "false"
+      WEB_CONCURRENCY: "1"
+      LLM_PROVIDER: disabled
+      LLM_ALLOW_NETWORK: "false"
+      LLM_DAILY_REQUESTS: "0"
+      KM_WEATHER_PROVIDER: disabled
+    mem_limit: 3584m
+    cpus: 2.25
+  gateway:
+    <<: *private
+    image: km-gateway:${RELEASE_ID:?local version required}
+    build:
+      context: ..
+      dockerfile: deploy/frontend.Dockerfile
+      network: none
+      args:
+        NODE_BASE: ${NODE_BASE:?digest required}
+        NGINX_BASE: ${NGINX_BASE:?digest required}
+      additional_contexts:
+        npmcache: ${NPM_CACHE_DIR:?sanitized offline cache required}
+    network_mode: service:database
+    depends_on:
+      api: {condition: service_healthy}
+    secrets: [certificate,private_key]
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD","curl","--fail","--silent","--cacert","/run/secrets/certificate","https://127.0.0.1:18443/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+networks:
+  isolated: {internal: true}
+volumes:
+  disposable:
+    external: true
+    name: ${KM_DISPOSABLE_VOLUME:?pre-restored synthetic volume required}
+secrets:
+  runtime: {file: "${RUNTIME_FILE:?private DSN file required}"}
+  certificate: {file: "${CERT_FILE:?local test certificate required}"}
+  private_key: {file: "${KEY_FILE:?private test key required}"}
+

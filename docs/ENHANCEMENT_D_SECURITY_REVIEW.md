@@ -1,0 +1,7 @@
+# Phase D security and privacy
+
+Phase D rechecks citation metadata and normalized source text from locally approved immutable evidence. Database changes under an existing ID fail closed. The private evaluator has no network or publisher permission side effects. It reconstructs in memory, verifies the existing fingerprint, and adds a separately versioned development panel to a copied private snapshot. Source data and operator output stay outside the serving root.
+
+Existing admission, eight-tool allowlist, server-bound parameters, deadlines, source validation, process-local sessions and privacy rules remain operative. Untrusted text cannot create authorized tools, URLs, commands or SQL. Screening outcomes remain research-only. Market information and forecasts remain historical, selling uses explicit assumptions, weather exposure stays tomato-only, and scheme approvals and treatment advice are not inferred. Unknown evidence is qualified or omitted.
+
+Current guard scope is English plus safe abstention on detected Devanagari, rather than verified multilingual understanding. Historical citation-integrity, withdrawal, rollback, session and mock-provider regressions are rerun via the existing isolated suite. Human semantic support remains necessary before a future generative feature or multilingual release. [Passage review](ENHANCEMENT_D_PASSAGE_SUPPORT.md) · [Hosted audit](ENHANCEMENT_D_HOSTED_PROVIDER_AUDIT.md)

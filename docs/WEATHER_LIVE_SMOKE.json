@@ -1,0 +1,106 @@
+{
+  "executed_at": "2026-11-18T05:55:54.188577Z",
+  "http_status": 200,
+  "snapshot_id": "cccf5fb8-8e75-5fb2-a2ef-3b27f787c70d",
+  "location": {
+    "latitude": 18.51957,
+    "longitude": 73.85535
+  },
+  "provider_location": {
+    "latitude": 18.523726,
+    "longitude": 73.86876
+  },
+  "points": 72,
+  "retrieved_at": "2026-11-18T05:55:54.137587Z",
+  "freshness": "fresh",
+  "period": [
+    "2026-11-18T00:00:00Z",
+    "2026-11-20T23:00:00Z"
+  ],
+  "signals": [
+    {
+      "rule_id": "tomato-heat-exposure",
+      "level": "low",
+      "trigger": "Hourly temperature > 32 C in [2026-11-18T06:00:00+00:00, 2026-11-21T00:00:00+00:00).",
+      "limitation": "A sampled 2 m model temperature exposure proxy, not continuous duration, canopy temperature, frost diagnosis or a validated loss probability. Cultivar, soil, water and local conditions matter. Low does not mean safe.",
+      "guidance": [],
+      "citations": [
+        {
+          "source_id": "a2994ab4-443f-5004-8490-b52347cdc5c6",
+          "title": "NHB: Tomato - Soil & Climate",
+          "url": "https://nhb.gov.in/bulletin_files/vegetable/tomato/tom012.pdf",
+          "published_on": null,
+          "verified_at": "2026-11-18T00:00:00Z",
+          "passage_id": null
+        },
+        {
+          "source_id": "1a33ed14-0421-5a46-99a7-a086b371ba39",
+          "title": "NHB: Tomato - Irrigation",
+          "url": "https://nhb.gov.in/pdf/vegetable/tomato/tom006.pdf",
+          "published_on": null,
+          "verified_at": "2026-11-18T00:00:00Z",
+          "passage_id": null
+        }
+      ],
+      "rule_version": "1.0.0",
+      "title": "Tomato fruit-set heat exposure",
+      "state": "not_triggered",
+      "required_variables": [
+        "temperature_c"
+      ],
+      "evaluation_start": "2026-11-18T06:00:00Z",
+      "evaluation_end": "2026-11-21T00:00:00Z",
+      "measurements": {
+        "samples": 66,
+        "expected_samples": 66,
+        "temperature_min_c": 16.3,
+        "temperature_max_c": 30.4,
+        "wind_max_kmh": 13.9,
+        "precipitation_total_mm": null,
+        "crossing_samples": 0,
+        "longest_consecutive_samples": 0,
+        "threshold_c": 32.0
+      },
+      "explanation": "0 hourly samples cross the threshold. Temperatures above 32 C can impair tomato fruit set and development."
+    },
+    {
+      "rule_id": "tomato-cold-exposure",
+      "level": "low",
+      "trigger": "Hourly temperature < 10 C in [2026-11-18T06:00:00+00:00, 2026-11-21T00:00:00+00:00).",
+      "limitation": "A sampled 2 m model temperature exposure proxy, not continuous duration, canopy temperature, frost diagnosis or a validated loss probability. Cultivar, soil, water and local conditions matter. Low does not mean safe.",
+      "guidance": [],
+      "citations": [
+        {
+          "source_id": "a2994ab4-443f-5004-8490-b52347cdc5c6",
+          "title": "NHB: Tomato - Soil & Climate",
+          "url": "https://nhb.gov.in/bulletin_files/vegetable/tomato/tom012.pdf",
+          "published_on": null,
+          "verified_at": "2026-11-18T00:00:00Z",
+          "passage_id": null
+        }
+      ],
+      "rule_version": "1.0.0",
+      "title": "Tomato low-temperature exposure",
+      "state": "not_triggered",
+      "required_variables": [
+        "temperature_c"
+      ],
+      "evaluation_start": "2026-11-18T06:00:00Z",
+      "evaluation_end": "2026-11-21T00:00:00Z",
+      "measurements": {
+        "samples": 66,
+        "expected_samples": 66,
+        "temperature_min_c": 16.3,
+        "temperature_max_c": 30.4,
+        "wind_max_kmh": 13.9,
+        "precipitation_total_mm": null,
+        "crossing_samples": 0,
+        "longest_consecutive_samples": 0,
+        "threshold_c": 10.0
+      },
+      "explanation": "0 hourly samples cross the threshold. Temperatures below 10 C can slow physiological activity in tomato tissues."
+    }
+  ],
+  "persisted_snapshot_replay_http": 200,
+  "provider": "Open-Meteo; CC BY 4.0; model forecast, not station observations"
+}

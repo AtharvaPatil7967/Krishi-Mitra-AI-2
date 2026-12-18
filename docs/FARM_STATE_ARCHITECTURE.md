@@ -1,0 +1,11 @@
+# Farm-state architecture
+
+My Farm adds a farmer-owned record to the existing FastAPI, React and PostgreSQL application. The account, farm, plot and season are stored in the existing database under the `farm_state` schema. An opaque browser session authenticates each request. The backend binds its digest to one database transaction, and PostgreSQL resolves the owner for that transaction. Separate runtime permissions protect credentials and restrict cross-owner access even when the application queries by an untrusted UUID.
+
+The farm overview summarizes active land, active plots, current crop cycles and recently completed cycles. The typed `OwnedFarmContext` projection exposes the selected hierarchy to the signed-in owner. A cycle requires its own plot and farm. The projection includes provenance and omits the username and account ID. Optional records and fields remain null when absent. Dates, geography and growth stage come from the farmer. Canonical area and age are derived from recorded values. The context carries no reviewed external evidence and makes no prediction about a crop's biological stage.
+
+The assistant still accepts only manually selected crop and study-state context for a single research turn. It has no farm tools, account lookup, automatic context collection or hosted data flow. Any later consumer must require explicit selection, reuse owner checks and carry provenance through to its output.
+
+The records support one current season per plot and retain completed and archived records. Land, crop stage and timing are farmer declarations without independent validation. Future seasonal budgets, expenses, harvest quantities and sales should point to the owned farm and crop cycle via stable IDs. Profitability should distinguish actual ledger events from farmer-supplied scenarios and retain units, effective dates and provenance. Market preferences and storage capacity are separate farmer-declared inputs. A selling scenario can reference those inputs and an explicitly selected, eligible market series once its own authorization and evaluation gates clear.
+
+[Database schema](FARM_DATABASE_SCHEMA.md) · [API contracts](FARM_STATE_API_CONTRACTS.md) · [Execution report](ENHANCEMENT_F_PART1_EXECUTION_REPORT.md)

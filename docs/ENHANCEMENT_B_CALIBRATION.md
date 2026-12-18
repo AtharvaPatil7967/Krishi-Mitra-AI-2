@@ -1,0 +1,5 @@
+# Phase B confidence and abstention
+
+The historical checkpoint uses uncalibrated softmax. Saved ten-bin ECE and multiclass Brier are about 0.0295 and 0.1366 on 344 internal images, compared with 0.4560 and 0.9867 on 44 matched external images. These are measures of the observed sample and raw scores. External class support and sample size limit the comparison. Supported reference crops were supplied for the historical service acceptance run.
+
+Fit any temperature only on reviewed development logits and preserve the unscaled probabilities. Evaluate raw versus scaled ECE, Brier, risk versus coverage and the existing abstention baseline on the same locked external sample. Report each score population and uncertainty. Class-specific rejection needs enough reviewed samples to justify additional parameters. No candidate temperature or acceptance policy was fitted in Phase B. The score remains uncalibrated and the research-only label remains in effect. [Saved calibration](DISEASE_CALIBRATION.json) · [Evaluation protocol](ENHANCEMENT_B_EVALUATION_PROTOCOL.md)

@@ -1,0 +1,9 @@
+# Model storage and versioning
+
+Opening inventory in Krishi_Mitra_Work/models/l0-existing.json covers 132 files including metadata and embedding assets, 42,047,787 bytes. SHA-256 inventory digest `1e1dbacee5d81ef2b1711465408f926cd0c14d6ab713305d98e1f2f4009df8b2`. The 125 forecast checksum entries form a different count from all model files. The active 20 × 256 FAISS index is stored in PostgreSQL.
+
+- Keep Project/models/forecasting and Project/models/vision active pointers unchanged. Existing checkpoint and registry identities are recorded in the [K.6 manifest](RELEASE_CANDIDATE_MANIFEST.md). The vision classifier remains research-only.
+- For any separately authorized trial create a unique family/run directory with UTC date and unique ID. Use models/model.template.json and experiments/experiment.template.json. Record immutable source revision, license, exact preprocessing, dataset and dependency hashes, architecture, CPU settings, seed, split, metrics, errors, permission state, output hashes and limitations.
+- Compute lowercase SHA-256 over the exact stored bytes. Use forward-slash project-relative names and file sizes. The aggregate digest is SHA-256 of the sorted compact UTF-8 JSON file map using Python json.dumps with sort_keys=True and separators without spaces. Verify hashes before loading. An untrusted model requires separate provenance and safe format review.
+- Keep active pointers, prior manifests, encrypted backups and rollback packages independent of experimental checkpoints. A new experiment cannot promote itself. Freeze acceptance criteria and use independent validation before any pointer change. Distribution requires separate approval and licensing.
+- Keep weights and caches outside Git. Use the [capacity gate](STORAGE_MONITORING_RUNBOOK.md) before allocation. Deletion or archival of evidence requires a documented owner and retention decision.

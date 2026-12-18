@@ -1,0 +1,51 @@
+# Offline design only. Requires approved, prebuilt Linux images and a pre-restored volume.
+services:
+  database:
+    image: ${KM_LOCAL_POSTGRES_IMAGE:?Supply approved local PostgreSQL 16 image}
+    pull_policy: never
+    network_mode: none
+    command: ["postgres", "-c", "listen_addresses=127.0.0.1", "-p", "55439"]
+    user: postgres
+    entrypoint: ["docker-entrypoint.sh"]
+    environment:
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - private_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "55439", "-d", "km_rehearsal", "-U", "km_runtime"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  application:
+    image: ${KM_LOCAL_APP_IMAGE:?Supply approved packaged CPU runtime image}
+    pull_policy: never
+    network_mode: service:database
+    depends_on:
+      database:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      KM_DATABASE_URL: ${KM_PRIVATE_DSN:?Inject restricted loopback DSN}
+      KM_FARM_DATABASE_URL: ${KM_PRIVATE_DSN:?Inject restricted loopback DSN}
+      KM_DOCS_ENABLED: "false"
+      KM_TRUSTED_HOSTS: '["127.0.0.1"]'
+      KM_CORS_ORIGINS: '["http://127.0.0.1:18130"]'
+      WEB_CONCURRENCY: "1"
+      LLM_PROVIDER: disabled
+      LLM_DAILY_REQUESTS: "0"
+      KM_WEATHER_PROVIDER: disabled
+      PYTHONDONTWRITEBYTECODE: "1"
+    command: ["python", "/package/serve.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18130/health',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+volumes:
+  private_data:
+    external: true
+    name: ${KM_DISPOSABLE_VOLUME:?Supply an isolated populated rehearsal volume}
+

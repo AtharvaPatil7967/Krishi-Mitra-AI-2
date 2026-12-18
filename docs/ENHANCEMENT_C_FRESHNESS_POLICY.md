@@ -1,0 +1,7 @@
+# Phase C freshness policy
+
+Compute actual observation age in Asia/Kolkata and acquisition age from the provider receipt in UTC. Report both. Database commit time is a separate availability bound. Publisher page-update metadata never substitutes for either. For the pinned archive the status is historical, with final observation date 20 April 2026.
+
+For each exact official series, disclose no matching observation when no relevant row has been received. Mark provider access unavailable when the last authorized source check fails, independently of any stored row. In the absence of a reviewed market/source cadence, retain cadence unverified. A validated policy can classify recently reported or delayed by its approved age limit. Holidays and market closures must come from reviewed schedules. Dates without rows are gaps of unknown cause. The offline health report exposes observation age, last retained receipt age, revision count and cadence status, with source verification still false at this stage. The source review records the actual page checks and missing delivery separately.
+
+A recently reported wholesale summary is reference data. Confirm dates, actual rates and sale conditions with the relevant APMC. Manual selling continues to require explicit hypothetical assumptions. Historical replay remains confined to supported archived scenarios. [Official source review](ENHANCEMENT_C_OFFICIAL_SOURCE_REVIEW.md)

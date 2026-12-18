@@ -1,0 +1,9 @@
+# Phase C manual collection policy
+
+From the project root under the verified candidate runtime, run `python scripts/mandi_collect.py --dry-run`. It queries the five target crops for Pune district, one page per crop by default. Use `--crop Tomato`, `--pages` or `--limit` for a smaller or reviewed bounded sample. The generic `scripts/ingest.py mandi --dry-run` diagnostic also supports state, district, market, variety, grade and offset. Dates other than those returned by the source are outside the verified API filter scope.
+
+The command records a unique protected directory under `.local/mandi-phase-c` with `collection.json` and `monitoring.json`. It uses the Windows operator-only ACL already used for private evaluation. The exit status and per-crop outcomes distinguish complete, incomplete and source unavailable. A complete query with no records is no matching observation. Different crop and geographic queries can overlap. The bounded sample does not measure coverage of all trading markets.
+
+Approved collection is an operator-only mode with `--approved --policy <private-policy> --ledger <private-ledger>`. It requires a reviewed, separately supplied approved policy and raw retention permission. Only a complete run can invoke receipt-verified staging. `--import-run <private-run> --policy <private-policy> --ledger <private-ledger>` replays saved bytes under the same policy. Both are offline from the application runtime. The pending policy supplied here fails the approval gate.
+
+A once-daily run after the observed reporting window is a proposal. The runs cover too few reporting dates to establish provider timing or individual yard calendars. Before scheduling, confirm automated access and actual quota, measure reporting windows across days, and review an execution host that can support the cadence. No task is scheduled. [Approval](ENHANCEMENT_C_SOURCE_APPROVAL.md) · [Prospective protocol](ENHANCEMENT_C_PROSPECTIVE_PROTOCOL.md)

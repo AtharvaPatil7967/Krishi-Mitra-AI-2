@@ -1,0 +1,9 @@
+# Farm financial architecture
+
+The finance workspace opens on a selected My Farm crop cycle. A React panel uses the existing loopback account session and calls the FastAPI router under the farm cookie path. PostgreSQL resolves the owner from the authenticated session for each transaction. Finance data remains in the same database under the `farm_finance` schema. The existing selling simulator serves its original market scenario workflow.
+
+All financial writes acquire the owned crop-cycle row lock first. This serializes stock sales, losses, payment recording, expense correction and budget revisions within the cycle. The command fingerprint and receipt commit in the same database transaction as the ledger rows. Adding a sale, linking or creating its fees, and recording an optional first payment either all commit or all roll back. Summary and scenario reads use a repeatable-read transaction so that multi-query calculations see one consistent snapshot.
+
+The farmer records expenditure, harvest, opening stock, stock losses, sales and payments. The calculation layer returns interim totals and explicit provenance. User-entered price-and-yield scenarios read the selected cycle for recovery analysis and have no write path. The farm summary only adds money, with each crop cycle included once. This avoids mixing quantities across unrelated crops.
+
+The owner-scoped `FinancialContext` projection exposes the selected budget, expenses, inventory, payments and break-even basis without notes or buyer labels. Future financial, market and farm-planning tools can use this projection after their own authorization and evaluation. The assistant's request schema and provider integration have no access to it. [Data boundaries](FARM_FINANCIAL_SECURITY_AND_PRIVACY.md) · [Calculations](FARM_FINANCIAL_CALCULATION_RULES.md)

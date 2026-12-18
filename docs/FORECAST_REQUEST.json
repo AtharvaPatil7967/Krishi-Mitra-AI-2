@@ -1,0 +1,9 @@
+{
+  "commodity_id": "259e6ad9bd9d7556f63889577b42e8ae",
+  "market_id": "4d3fd4b4380bc91a8de43d87dcbe8563",
+  "variety_id": "d570e8446077b8ccf35d0f73cf0bda2f",
+  "grade": "FAQ",
+  "mode": "historical",
+  "origin_date": "2024-10-06",
+  "horizon_days": 1
+}

@@ -1,0 +1,6 @@
+.market-intelligence { display:grid; gap:1rem; margin-block:1rem; }
+.market-intelligence>section { border-block-start:1px solid #bbccbd; padding-block-start:.75rem; min-width:0; }
+.market-intel-update { animation:market-arrive 160ms ease-out; overflow-wrap:anywhere; }
+.market-intel-loading { border-inline-start:3px solid #577f60; min-height:2.75rem; padding:.55rem; background:#edf1e6; }
+@keyframes market-arrive { from { opacity:.5; } to { opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .market-intel-update { animation:none; } }

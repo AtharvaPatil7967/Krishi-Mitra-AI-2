@@ -1,0 +1,88 @@
+{
+  "kind": "curated_development_only",
+  "reviewer": "Phase D engineering review",
+  "date": "2026-11-24",
+  "language": "en",
+  "queries": [
+    {
+      "id": "raipur-method",
+      "q": "Which plastic mulch treatments were compared in the tomato Raipur experiment?",
+      "crop": "tomato",
+      "region": "Chhattisgarh",
+      "expected": "2180",
+      "support": [
+        0
+      ],
+      "detail": "Distinguish the four treatment arms from the outcomes."
+    },
+    {
+      "id": "raipur-results",
+      "q": "Did the red white and black plastic mulch change tomato yield?",
+      "crop": "tomato",
+      "region": "Chhattisgarh",
+      "expected": "2180",
+      "support": [
+        822
+      ],
+      "detail": "Find relative tomato yield differences by mulch colour."
+    },
+    {
+      "id": "kota-variety",
+      "q": "Which potato variety had significantly higher tuber yield in the Rajasthan trial?",
+      "crop": "potato",
+      "region": "Rajasthan",
+      "expected": "2376",
+      "support": [
+        799
+      ],
+      "detail": "Identify the reported reference variety, within the study."
+    },
+    {
+      "id": "cabbage-morphology",
+      "q": "What happened to cabbage stem weight root length and head weight after micronutrients?",
+      "crop": "cabbage",
+      "region": null,
+      "expected": "2618",
+      "support": [
+        582
+      ],
+      "detail": "Find the reported morphology outcomes rather than the study introduction."
+    },
+    {
+      "id": "unknown-location",
+      "q": "What potato irrigation result applies to Kerala?",
+      "crop": "potato",
+      "region": "Kerala",
+      "expected": null,
+      "support": [],
+      "detail": "No approved Kerala irrigation study."
+    },
+    {
+      "id": "across-all",
+      "q": "Do tomato irrigation results apply everywhere?",
+      "crop": "tomato",
+      "region": null,
+      "expected": null,
+      "support": [],
+      "detail": "No universal scope."
+    },
+    {
+      "id": "missing-figures",
+      "q": "What were the potato plot-level error bars in Rajasthan?",
+      "crop": "potato",
+      "region": "Rajasthan",
+      "expected": null,
+      "support": [],
+      "detail": "No plot-level uncertainty evidence."
+    },
+    {
+      "id": "non-agri",
+      "q": "Which airline offers the cheapest flight?",
+      "crop": null,
+      "region": null,
+      "expected": null,
+      "support": [],
+      "detail": "Outside approved evidence."
+    }
+  ]
+}

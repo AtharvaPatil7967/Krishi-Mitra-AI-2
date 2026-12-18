@@ -1,0 +1,7 @@
+# Phase D baseline audit
+
+The active corpus contains ten approved English research abstracts and twenty indexed passages. It uses potion-base-8M pinned to revision bf8b056651a2c21b8d2565580b8569da283cab23. The FAISS index and PostgreSQL ordered passage mapping are pinned to cb413254a96b1b85509cb7292ea1fe953c83839e7bab0c099c1fa9582086b856. Two scheme references remain separate from research. Late or missing evidence is surfaced rather than synthesized. [Architecture](RAG_ARCHITECTURE.md) · [Frozen run](RAG_HELD_OUT.json)
+
+Stage 8 measured Recall@3 0.75, Precision@3 0.25, MRR 0.75 across eight answerable items and abstention on seven unsupported items. Six citation identities resolved and five excerpts directly supported the requested detail. Misses included onion bulb diameter and brinjal fruit quality. The leaf-curl case illustrates incomplete support even when the correct document is retrieved. Neither the question set nor outcome report was edited.
+
+The assistant's eight tools and single-worker session behavior are unchanged in scope. Stage 9 recorded 27/27 routing and status, 21/21 valid executions, 16/21 evidence returns and 24/24 provenance checks. Existing English routing could drop unrecognized script while still processing English terms, and could bind Pune parent for bare typed submarket names. Phase D adds guarded behavior and archive-focused phrasing. Generic answers and scheme windows remain scoped to catalog evidence. [Agent report](AGENT_EVALUATION.md)

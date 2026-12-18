@@ -1,0 +1,60 @@
+.disease-panel{margin-top:30px;padding:26px;border:1px solid #ccd8bf;border-radius:12px;background:white;scroll-margin-top:20px}.research-warning{background:#fff4da;border-left:4px solid #a66b16;padding:14px;font-size:14px;line-height:1.7;color:#5e471f}.disease-form{display:grid;gap:18px;margin:22px 0}.disease-form label{display:grid;gap:8px;font-size:14px;font-weight:600}.disease-form select,.disease-form input{padding:12px;border:1px solid #bbc9b1;border-radius:6px;max-width:100%;font:inherit;background:#fafcf6}.leaf-preview{width:220px;height:220px;object-fit:contain;border:1px solid #dce3d6;border-radius:8px}.screen-button{justify-self:start;border:0;border-radius:7px;padding:13px 20px;background:#214e3b;color:white;font:inherit;cursor:pointer}.screen-button:disabled{opacity:.55;cursor:not-allowed}.screen-error{color:#852d1e;background:#fff1eb;padding:14px;line-height:1.6}.screen-result{padding:18px;background:#f2f5eb;border-radius:8px;line-height:1.7}.screen-result h3{font-size:19px;font-weight:600}.disease-panel details{font-size:13px;line-height:1.8}.disease-panel summary{cursor:pointer;font-weight:600}.disease-panel ul{list-style:disc;padding-left:22px}.module-card a{display:inline-block;color:#355a2e;margin-top:12px;text-decoration:underline}@media(max-width:600px){.disease-panel{padding:18px}.leaf-preview{max-width:100%}.screen-result{overflow-wrap:anywhere}}
+
+.weather-panel { margin: 2rem 0; padding: clamp(1rem, 3vw, 2rem); background: #fff; border: 1px solid #dce5da; border-radius: 20px; scroll-margin-top: 1rem; }
+.weather-panel h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: #193d2b; }
+.weather-panel p { line-height: 1.6; overflow-wrap: anywhere; }
+.weather-form { border: 0; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem; align-items: end; }
+.weather-form label { display: grid; gap: .4rem; font-size: .9rem; font-weight: 600; }
+.weather-form input, .weather-form select { width: 100%; min-width: 0; border: 1px solid #aebfaf; border-radius: 8px; padding: .7rem; background: #fff; color: #233e2a; }
+.weather-panel button { padding: .75rem 1rem; border: 0; background: #286140; color: white; border-radius: 8px; cursor: pointer; }
+.weather-panel button:disabled { opacity: .6; cursor: wait; }
+.weather-panel a { text-decoration: underline; color: #25633b; }
+.weather-panel :focus-visible { outline: 3px solid #a26b14; outline-offset: 3px; }
+.weather-caption { color: #536451; font-size: .85rem; }
+.weather-charts, .weather-risks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; margin: 1rem 0; }
+.weather-chart { margin: 0; padding: 1rem; border-radius: 12px; background: #f1f6ed; color: #315d3f; }
+.weather-chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.weather-chart svg { display: block; width: 100%; height: 90px; }
+.weather-risk { padding: 1.2rem; background: #faf8ee; border: 1px solid #dedac7; border-radius: 12px; min-width: 0; }
+.weather-risk h4 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.weather-table { overflow-x: auto; max-width: 100%; }
+.weather-panel table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+.weather-panel td, .weather-panel th { padding: .6rem; border-bottom: 1px solid #dce5da; text-align: left; white-space: nowrap; }
+.weather-current { background: #eef5ea; border-radius: 12px; padding: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+.selling-panel h3 { margin-top: 1rem; font-size: 1.3rem; font-weight: 650; }
+.selling-panel h4 { font-size: 1.05rem; font-weight: 650; }
+.selling-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; margin: 1rem 0; }
+.selling-card { background: #f1f6ed; border: 1px solid #dce5da; border-radius: 12px; padding: 1rem; min-width: 0; }
+.selling-card dl { margin: .75rem 0 0; }
+.selling-card dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; padding: .25rem 0; }
+.selling-card dd { margin: 0; overflow-wrap: anywhere; }
+.selling-net { font-weight: 700; border-top: 1px solid #bbc9b1; }
+.selling-summary { margin-bottom: 1rem; }
+.selling-notes { list-style: disc; padding-left: 1.2rem; margin: .75rem 0; }
+
+.knowledge-result { margin-block: .75rem; overflow-wrap: anywhere; }
+.knowledge-result blockquote { margin: .75rem 0; border-left: 3px solid #7f9c71; padding-left: .8rem; }
+.knowledge-result a { text-decoration: underline; }
+.knowledge-result summary { cursor: pointer; font-weight: 650; }
+
+.assistant-panel { scroll-margin-top: 1rem; }
+.chat-header, .chat-examples, .chat-form > div { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.chat-header { justify-content: space-between; }
+.chat-examples { margin-block: 1rem; }
+.chat-examples button, .chat-form button, .chat-log button { border: 1px solid #66866e; border-radius: .65rem; padding: .55rem .85rem; cursor: pointer; }
+.chat-form button { background: #264e39; color: white; }
+.chat-form button:disabled { opacity: .6; cursor: default; }
+.chat-form label, .chat-header h2, .chat-evidence h4 { font-weight: 650; }
+.chat-form input { flex: 1 1 13rem; min-width: 0; padding: .65rem; border: 1px solid #9aaa9a; border-radius: .5rem; }
+.chat-log { max-height: 32rem; overflow: auto; overflow-wrap: anywhere; }
+.chat-question,.chat-reply { margin: .8rem 0; padding: .8rem 1rem; border-radius: .85rem; white-space: pre-line; }
+.chat-question { background: #eaf2e4; margin-left: 12%; }
+.chat-reply { background: #f7f7f0; margin-right: 4%; }
+.chat-evidence { border-left: 3px solid #719577; padding-left: .8rem; margin-block: .75rem; }
+.chat-evidence a { text-decoration: underline; }
+.chat-evidence small { text-transform: capitalize; }
+.chat-log p, .chat-form { margin-block: .6rem; }
+
+.chat-outcome { display: block; }

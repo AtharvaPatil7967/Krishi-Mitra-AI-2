@@ -1,0 +1,9 @@
+# Forecast features and availability
+
+An observed origin represents the end of its calendar day in Asia/Kolkata in this retrospective study. The code admits own-series reports dated through that origin. A report time or exact historical source vintage was unavailable, and the November 2026 retrieval date remains separate. This is an explicit closing-day proxy for research, not evidence of real-time availability. Production issuance continues to require retained source receipts and their commit times.
+
+The features use the last price, lags 1, 3, 7, 14 and 28 observed reports, exact calendar-day lags where recorded, rolling mean, median and standard deviation over 7/14/28 reports, recent price changes and the prior reporting gap. The label is the modal price on the exact calendar target date. Missing target dates remain missing. The calendar ablation derives target weekday, month and season from the known target date.
+
+The peer ablation uses earlier market reports for the same crop, variety, grade, source family and district. A peer observation within the past seven days can contribute to the peer median, age, count and price difference. Same-day peer prices are excluded because order of market reporting is unknown. Grade or unit incompatibility excludes the series. A market label identifies an exact archive entity and does not imply geographic distance or arbitrage eligibility.
+
+Feature imputation and missing-value indicators fit on each fold's training inputs. Ridge additionally scales those numerical inputs. Exact crop, market, variety and grade identities are encoded with a training-fitted category map for pooled runs. There is no label interpolation, future-source fill or stock/finance feature. No authorized, exact historical arrivals or as-issued weather dataset was acquired. [Source inventory](MARKET_DATA_SOURCE_INVENTORY.md) · [Preregistration](FORECAST_G_PART1_PROTOCOL.json)

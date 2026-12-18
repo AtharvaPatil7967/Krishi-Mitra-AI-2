@@ -1,0 +1,18 @@
+.selling-planner { color:#20352a; background:#fcfbf5; max-inline-size:min(58rem,calc(100% - 1rem)); max-block-size:calc(100% - 1rem); inline-size:58rem; padding:clamp(.65rem,2vw,1.35rem); border:1px solid #b8c9b9; border-radius:.8rem; overflow:auto; }
+.selling-planner::backdrop { background:#152c21a0; }
+.planner-header,.planner-actions { display:flex; align-items:center; gap:.65rem; justify-content:space-between; flex-wrap:wrap; }
+.planner-header h2 { margin:0; }
+.planner-actions { justify-content:flex-start; margin-block:.8rem; }
+.selling-planner button,.selling-planner summary { min-block-size:44px; }
+.selling-planner fieldset { min-inline-size:0; }
+.planner-option { min-inline-size:0; padding:.75rem; margin-block:.6rem; border:1px solid #bfd0bf; border-radius:.55rem; background:#f3f6ec; overflow-wrap:anywhere; }
+.planner-option > details,.planner-reference,.planner-bar { margin-block:.75rem; }
+.planner-destinations { border:0; padding:0; margin:0; }
+.planner-sensitivity { grid-column:1/-1; }
+.planner-result { border-block-start:1px solid #bfd0bf; }
+.planner-loading { border-inline-start:3px solid #50785b; min-block-size:2.75rem; padding:.6rem; background:#e8efe3; }
+.planner-bar progress { display:block; inline-size:min(100%,24rem); accent-color:#36684c; }
+.planner-bar progress::-webkit-progress-value { transition:inline-size 160ms ease-out; }
+.planner-arrive,.selling-planner[open] { animation:planner-fade 140ms ease-out; }
+@keyframes planner-fade { from { opacity:.55; } to { opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .planner-arrive,.selling-planner[open] { animation:none; } .planner-bar progress::-webkit-progress-value { transition:none; } }

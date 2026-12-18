@@ -1,0 +1,33 @@
+@import './SellingPlanner.css';
+
+.cultivation-dialog { inline-size: 60rem; }
+.cultivation-dialog .cultivation-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.65rem; border:0; padding:.45rem 0; margin:.45rem 0; min-inline-size:0; }
+.cultivation-fields label { display:grid; gap:.25rem; }
+.cultivation-fields input,.cultivation-fields select,.cultivation-fields textarea { min-inline-size:0; inline-size:100%; }
+.cultivation-fields textarea { min-block-size:5.4rem; resize:vertical; }
+.cultivation-fields .cultivation-checkbox { display:flex; align-items:center; padding:.3rem; }
+.cultivation-checkbox input { inline-size:auto; }
+.cultivation-dialog .cultivation-unframed { border:0; padding:0; margin:0; }
+.cultivation-dialog .cultivation-card { padding:.8rem; margin:.6rem 0; border:1px solid #bfd0bf; border-radius:.55rem; background:#f3f6ec; overflow-wrap:anywhere; min-inline-size:0; }
+.cultivation-dialog summary,.cultivation-dialog .cultivation-details { margin-block:.5rem; }
+.cultivation-constraints { padding-inline-start:1.2rem; }
+.cultivation-constraints span { display:block; }
+.cultivation-dialog progress { inline-size:min(100%,24rem); display:block; accent-color:#36684c; }
+.cultivation-dialog progress::-webkit-progress-value { transition:inline-size 160ms ease-out; }
+.cultivation-dialog blockquote { margin: .75rem 0; padding-inline-start:.75rem; border-inline-start:3px solid #7a9981; }
+.cultivation-comparison { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr)); gap:.65rem; }
+.cultivation-enter,.cultivation-card,.cultivation-result,.cultivation-sensitivity { animation:cultivation-appear 150ms ease-out; }
+@keyframes cultivation-appear { from { opacity:.60; } to { opacity:1; } }
+@media(prefers-reduced-motion:reduce) {
+  .cultivation-enter,.cultivation-card,.cultivation-result,.cultivation-sensitivity { animation:none; }
+  .cultivation-dialog progress::-webkit-progress-value { transition:none; }
+}
+
+.cultivation-profit-chart { margin-block:.65rem; margin-inline:0; }
+.cultivation-profit-chart figcaption { font-weight:650; }
+.cultivation-profit-chart svg { display:block; inline-size:min(100%,25rem); block-size:.8rem; }
+.cultivation-profit-chart line { stroke:#506653; }
+.cultivation-positive { fill:#36684c; }
+.cultivation-negative { fill:#925030; }
+.cultivation-profit-chart rect { animation:cultivation-appear 150ms ease-out; }
+@media(prefers-reduced-motion:reduce) { .cultivation-profit-chart rect { animation:none; } }

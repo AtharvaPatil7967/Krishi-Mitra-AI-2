@@ -1,0 +1,7 @@
+# Recovery for staging
+
+The rehearsal reads a trusted local backup manifest, checks every file digest and restores the custom PostgreSQL dump using single-transaction pg_restore. Source metadata, FAISS, vectors and chunk mapping travel in that transaction. Separate model and reviewed text files are copied under their package-relative names. Integrity and representative reads are checked before serving. Keep the original backup outside the web tree.
+
+The previous saved backup is on the same host. Its local manifest has no independent signature. The rehearsal copy is protected by a Windows ACL. Backup encryption, off-host custody, independent signing, operator credential escrow and a second-host restoration remain unverified. Before approving staging, the operator must choose an authorized encrypted destination, restrict read/write identities, set retention and deletion periods, and rehearse restoring database, release package, roles and secrets from that destination. Verify counts, hashes, representative queries and role denial. Record recovery time and actual achievable recovery point.
+
+Disposable rehearsal passwords expire operationally when the cluster stops. Each rehearsal provisions fresh identities. Retain only reviewed packages and required private records according to the operator's retention policy. A package omits training data, inactive model runs and historical weather payload files; full research reproducibility needs separate backups. [Existing backup inventory and commands](BACKUP_RESTORE_PROCEDURE.md)

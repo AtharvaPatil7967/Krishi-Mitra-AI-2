@@ -1,0 +1,12 @@
+# Farmer workflows
+
+1. Open **Overview** and check the backend connection. Choose a tool from a tile, the desktop sidebar or the mobile **Go to** control. Browser back and forward restore the selected view.
+2. Open **Mandi prices**, choose Tomato and Pune, and select **View prices**. Filter by variety, exact archive grade code or date if needed. Read the separately labeled latest matching archive record, plotted page of observations and exact values in the records table. The observations are historical.
+3. In **Historical forecast replay**, choose the approved Tomato · Pune (Pimpri) · Local · FAQ series, one day, and 6 October 2024. The model result and matching observed target use INR per quintal. Read the held-out error metrics and model warnings below.
+4. In **Leaf screening**, choose a supported crop and preview a JPEG, PNG or WebP image before inference. Read the model result or abstention and external PlantDoc accuracy. Choose **Discuss this screening result** to open a draft in the assistant. Only the selected result summary accompanies a submitted prompt.
+5. In **Weather and crop risk**, choose Pune or provide coordinates and choose a crop, growth stage and period. Review the four provider forecast charts and expandable time series. Tomato shows reviewed temperature rules when the data is fresh and complete. Other crops show the forecast without tomato indicators.
+6. In **Selling simulator**, enter explicit prices, quantity and costs in manual mode, or choose an approved series, horizon and origin in historical mode. Read server-calculated proceeds, difference, break-even price and sensitivity. The labels identify hypothetical assumptions and archive replay.
+7. In **Research and schemes**, try “potato irrigation” or narrow the reviewed crop and topic. For schemes try “micro-irrigation” and choose Maharashtra. Check dates, source links and any unverified application information with the official department.
+8. In **Agricultural assistant**, ask “What is the tomato price?”, then “Pune” and “What about onion?”. The assistant carries the location across linked turns. **New conversation** clears the draft and history. Recheck any evidence using its source link. An expired conversation prompts a reset.
+
+Loading, unavailable and insufficient-evidence states appear in each relevant flow. If an error exposes a retry action, retry uses the current inputs. The interface is evaluated in English. [Test results](FRONTEND_TEST_RESULTS.md)

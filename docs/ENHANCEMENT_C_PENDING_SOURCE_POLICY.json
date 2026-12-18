@@ -1,0 +1,17 @@
+{
+  "status": "pending_review",
+  "policy_version": "pending-v1",
+  "source_id": "9ef84268-d588-465a-a308-a864a43d0070",
+  "source_url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+  "reviewer": null,
+  "unit": null,
+  "unit_evidence": "https://www.agmarknet.gov.in/DailyDataEntry/Docs/SOP_DEO.pdf#page=6",
+  "rights_evidence": null,
+  "access_evidence": null,
+  "retain_raw": false,
+  "eligible_series": [],
+  "unit_verification": "upstream_documented_resource_pending",
+  "upstream_standard": "INR_PER_QUINTAL",
+  "evidence_date": "2026-12-15",
+  "reviewer_decision": "Pending operator sign-off and resource-specific declaration."
+}

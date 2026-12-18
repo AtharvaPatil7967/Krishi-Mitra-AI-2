@@ -1,0 +1,45 @@
+{
+  "dataset": "DHIVAKARNAIDUSUNKARI/mandi-india-daily-prices-2001-2026",
+  "revision": "62ad5b49bc00c60b6303ddf3d74ea0718addb59b",
+  "license": "GODL-India (explicit dataset README and upstream Kaggle description); academic research; retain attribution and transformation disclosure",
+  "attribution": "AGMARKNET, Ministry of Agriculture and Farmers Welfare, Government of India; compilation Manas Khandelwal; annual Parquet mirror DHIVAKARNAIDUSUNKARI",
+  "unit": "INR_PER_QUINTAL",
+  "files": [
+    {
+      "url": "https://huggingface.co/datasets/DHIVAKARNAIDUSUNKARI/mandi-india-daily-prices-2001-2026/resolve/62ad5b49bc00c60b6303ddf3d74ea0718addb59b/data/mandi_daily_by_year/mandi_daily_2026.parquet",
+      "revision": "62ad5b49bc00c60b6303ddf3d74ea0718addb59b",
+      "file": "data\\raw\\mandi\\hf\\mandi_daily_2026.parquet",
+      "bytes": 6551916,
+      "sha256": "3f768db13bf083749611bc12d4766cf04ab4b307e30429f05794552ad6ea8fe2",
+      "downloaded_at": "2026-11-17T19:15:47.097720+00:00",
+      "license": "GODL-India per dataset card and upstream description; attribution AGMARKNET, Manas Khandelwal and DHIVAKARNAIDUSUNKARI"
+    },
+    {
+      "url": "https://huggingface.co/datasets/DHIVAKARNAIDUSUNKARI/mandi-india-daily-prices-2001-2026/resolve/62ad5b49bc00c60b6303ddf3d74ea0718addb59b/data/mandi_daily_by_year/mandi_daily_2024.parquet",
+      "revision": "62ad5b49bc00c60b6303ddf3d74ea0718addb59b",
+      "file": "data\\raw\\mandi\\hf\\mandi_daily_2024.parquet",
+      "bytes": 69018866,
+      "sha256": "74430fe70839da147fc316563a48a68b477516ce770a1d5c2597d8d13b3e281c",
+      "downloaded_at": "2026-11-17T19:15:50.212523+00:00",
+      "license": "GODL-India per dataset card and upstream description; attribution AGMARKNET, Manas Khandelwal and DHIVAKARNAIDUSUNKARI"
+    },
+    {
+      "url": "https://huggingface.co/datasets/DHIVAKARNAIDUSUNKARI/mandi-india-daily-prices-2001-2026/resolve/62ad5b49bc00c60b6303ddf3d74ea0718addb59b/data/mandi_daily_by_year/mandi_daily_2025.parquet",
+      "revision": "62ad5b49bc00c60b6303ddf3d74ea0718addb59b",
+      "file": "data\\raw\\mandi\\hf\\mandi_daily_2025.parquet",
+      "bytes": 71858358,
+      "sha256": "65a848dfc4be3f84a911e5375abfa5d67481cf547c6a9ae382932d9166bb5e93",
+      "downloaded_at": "2026-11-17T19:15:53.763013+00:00",
+      "license": "GODL-India per dataset card and upstream description; attribution AGMARKNET, Manas Khandelwal and DHIVAKARNAIDUSUNKARI"
+    },
+    {
+      "url": "https://huggingface.co/datasets/DHIVAKARNAIDUSUNKARI/mandi-india-daily-prices-2001-2026/resolve/62ad5b49bc00c60b6303ddf3d74ea0718addb59b/data/mandi_daily_by_year/mandi_daily_2023.parquet",
+      "revision": "62ad5b49bc00c60b6303ddf3d74ea0718addb59b",
+      "file": "data\\raw\\mandi\\hf\\mandi_daily_2023.parquet",
+      "bytes": 49297458,
+      "sha256": "0b76d03b08f2d3b21bc38e2829a4a5a6c5c58e71cc4aeba4ea1d03b0dd88998f",
+      "downloaded_at": "2026-11-17T19:20:25.107866+00:00",
+      "license": "GODL-India (explicit dataset README and upstream Kaggle description); academic research; retain attribution and transformation disclosure"
+    }
+  ]
+}

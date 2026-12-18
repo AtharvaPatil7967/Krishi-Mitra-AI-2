@@ -1,0 +1,25 @@
+# Fresh-data acquisition strategy — Stage 2
+
+All sources below are candidates, not verified integrations. No network access, dataset acquisition or licensing verification was performed in Stage 2. Old DATA_SOURCES.md and DATA_INVENTORY.md claims are historical only. No legacy CSV/code/model/notebook may be used. Newly acquired historical observations are allowed and necessary for forecasting.
+
+| Candidate | Needed data and approach | Access/license/history checks before use | Refresh, schema and fallback |
+|---|---|---|---|
+| AGMARKNET / data.gov.in | Commodity/variety/mandi dated min/modal/max prices; official API or fresh authorized historical export | Verify catalog/resource ID, credentials, pagination, limits, license/attribution and actual earliest/latest observation dates per segment | Plan daily acquisition; district/market/crop/variety/grade/date/unit/price/source key. Missing pages fail acquisition; sparse segments unavailable, retain verified history without calling it current |
+| Open-Meteo | Coordinate forecast/current weather; API | Verify access, parameters, license/commercial terms, attribution, forecast limits, issue time and availability of historical variables separately | Plan provider-update-aware cache; temperature C, humidity %, rain mm, wind km/h, issue/valid times. Cached data visibly dated; expired live requests unavailable |
+| IMD | Official observations/forecasts/advisories; API or permitted download | Verify actual institutional access, auth, endpoints, rights, district/station mappings and archive coverage | Optional adapter only after access proof; fall back to verified Open-Meteo if permitted, never invent IMD connectivity |
+| PlantVillage | Labeled healthy/disease images; fresh licensed archive | Verify original publisher, license, class mapping, duplicates, capture conditions and dates if known; lab/field bias | Immutable versioned acquisition; split by duplicate/capture groups. Unknown capture dates stay unknown; no unsupported classes |
+| AIKosh / ICAR field images | Fresh labeled field-image archive | Verify portal download/auth, specific dataset license, redistribution rules, actual classes/dates and annotation quality | Manifest and checksum; alternate licensed source if unavailable, narrow supported classes |
+| ICAR / official agricultural portals | Reviewed extension documents; permitted PDF/page download | Verify publisher URL, copyright/use permission, publication/revision dates and regional applicability | Plan monthly review and on publication updates; title/URL/publisher/license/dates/text/sections/state. Missing or obsolete evidence abstains |
+| myScheme / relevant official scheme portals | Official scheme guidelines and applicability; permitted pages/PDF | Verify permitted acquisition, auth/API availability rather than assuming an API, effective dates and state conditions | Plan weekly verification plus announced changes; scheme/title/URL/effective dates/eligibility text/state. No guaranteed eligibility; stale rules return outdated |
+
+## Shared metadata and acquisition gate
+
+Source registry stores publisher URL, access verification state, license/attribution and freshness policy. Each acquisition records UTC collected_at, observation coverage dates separately, checksum, retrieval URL/resource/version, request parameters excluding secrets, schema version, pagination completeness, raw artifact manifest, rights review and processing version. Each observation links its acquisition and retains source observation date/unit/key. Documents add title/publication date/last verified date/state; model artifacts add acquisition/split/code manifests.
+
+Stage 3 checklist: prove access with real bounded requests, inspect response format and error cases, confirm rights, audit actual chronological coverage by crop/variety/mandi, validate units/duplicates/missing pages/outliers, record gaps and complete a connector capability/limitation table. Price history coverage must be sufficient for chronological backtests; a latest-price API alone is insufficient. No source is accepted merely because its landing page responds.
+
+Freshness is evaluated against source-specific policy and business date, not download date. Policy requires verified update cadence before setting a numeric cutoff; until then freshness=unknown, live-use claims disabled. A fresh download of old observations remains historical. Never replace null/missing with zero, forward-fill artificial transactions, label cached historical prices live or silently switch sources. Record failures separately from successful empty result sets. Candidate fallback means another newly verified permitted acquisition, not legacy data.
+
+## Stage 3 observed status
+
+Superseding current capability is recorded in SOURCE_VERIFICATION_REPORT.md: Open-Meteo live forecast/archive verified with real bounded data and PostgreSQL persistence; mandi API/resource access and historical coverage unresolved. No new image/document acquisition. All historical Day 1 claims remain historical. Fresh-data policy continues to exclude all legacy CSV/code/models/notebooks.

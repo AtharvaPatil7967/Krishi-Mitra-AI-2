@@ -1,0 +1,40 @@
+import { scanAccessibility } from './accessibility'
+import { test, expect } from '@playwright/test'
+
+test('mobile research search returns a real attributed passage and official schemes', async ({ page }) => {
+  await page.setViewportSize({width:360,height:800})
+  await page.goto('/#knowledge')
+  const panel = page.locator('#knowledge')
+  await panel.getByLabel('Agricultural question').fill('potato tuber yield and irrigation')
+  await panel.getByLabel('Research crop').selectOption('potato')
+  await panel.getByRole('button',{name:'Search research'}).click()
+  await expect(panel.getByRole('link',{name:/Response of different cultivars/})).toHaveAttribute('href',/article\/view\/2376$/)
+  await expect(panel.getByRole('link',{name:'CC BY-SA 4.0'}).first()).toBeVisible()
+  await scanAccessibility(page, 'Research evidence')
+  await panel.getByLabel('Agricultural question').fill('Can you diagnose my crop?')
+  await panel.getByRole('button',{name:'Search research'}).click()
+  await expect(panel.getByText(/Insufficient evidence/)).toBeVisible()
+  await panel.getByLabel('Scheme name or purpose').fill('sprinkler')
+  await panel.getByRole('button',{name:'Find schemes'}).click()
+  await panel.locator('summary').filter({hasText:'Per Drop More Crop'}).click()
+  await expect(panel.getByRole('link',{name:'Official scheme information'})).toHaveAttribute('href',/^https:\/\/mahadbt\.maharashtra\.gov\.in\//)
+  await expect(panel.getByText('Required documents')).toBeVisible()
+  await scanAccessibility(page, 'Scheme details')
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('research loading, failed service and successful retry', async ({page})=>{
+  await page.goto('/#knowledge')
+  let release!:()=>void
+  const stalled = new Promise<void>(resolve=>{release=resolve})
+  await page.route('**/api/v1/knowledge/search?*', async route=>{await stalled;await route.fulfill({status:503,body:'unavailable'})})
+  const panel=page.locator('#knowledge')
+  await panel.getByLabel('Agricultural question').fill('tomato paddy straw mulch')
+  await panel.getByRole('button',{name:'Search research'}).click()
+  await expect(panel.getByRole('button',{name:'Searching research…'})).toBeDisabled()
+  release()
+  await expect(panel.getByRole('alert')).toContainText('503')
+  await page.unroute('**/api/v1/knowledge/search?*')
+  await panel.getByRole('button',{name:'Retry research search'}).click()
+  await expect(panel.locator('blockquote').first()).toBeVisible()
+})

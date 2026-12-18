@@ -1,0 +1,15 @@
+# Phase C official mandi source approval
+
+**Pending review.** A portal-issued personal key works for bounded diagnostics. A private approval policy must identify the reviewer and evidence for the exact resource's price unit, usage permissions and raw receipt retention. The [pending policy template](ENHANCEMENT_C_PENDING_SOURCE_POLICY.json) has no approval, unit or eligible series.
+
+| Item | Evidence or decision |
+| --- | --- |
+| Resource and catalog | Resource `9ef84268-d588-465a-a308-a864a43d0070` and catalog `6141ea17-a69d-4713-b600-0a43c8fd9a6c` matched the authenticated JSON envelope. The official catalog identifies DMI within the Ministry and Department of Agriculture and Farmers Welfare and describes daily wholesale min, modal and max prices sourced from AGMARKNET. |
+| Unit | The DMI upstream standard is INR per quintal. This resource's JSON schema and records omit a unit field. Confirmation explicitly covering the resource's price fields remains pending. |
+| Rights and attribution | The official catalog names NDSAP. The OGD notice links Government Open Data License–India. The Gazette allows lawful use and redistribution of covered data with attribution, without implying provider endorsement. Retain the provider, dataset title, resource URL, license URL, and version or publication date when known. Retention and automated access for this integration still need a reviewed operator record. |
+| Access | OGD documents personal keys for registered users. Use the fixed HTTPS resource. The exact resource quota, account limits, automated collection allowance and correction or retention policy were not confirmed. Six-second spacing is a local diagnostic bound. |
+| Scope | A successful read is evidence of connectivity. This run retained private diagnostic rows and digest metadata. Raw response retention and ledger promotion depend on approved policy. |
+
+Attribution for this diagnostic review. Directorate of Marketing and Inspection, Department of Agriculture and Farmers Welfare, Ministry of Agriculture and Farmers Welfare. *Current Daily Price of Various Commodities from Various Markets (Mandi)*, Open Government Data Platform India, authenticated provider version 2.2.0. [Official resource](https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070) · [Catalog](https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi) · [Catalog API](https://www.data.gov.in/apis/6141ea17-a69d-4713-b600-0a43c8fd9a6c) · [GODL notice](https://www.data.gov.in/Godl) · [GODL Gazette](https://www.meity.gov.in/static/uploads/2024/02/Gazette-Notification_OpenDataLicense_13.02.2017.pdf)
+
+The public catalog/API details pages were intermittently unavailable during follow-up. Catalog and unit evidence also draws on the retained previous review and primary DMI procedure. The current authenticated envelope provides independent identity verification. [DMI procedure](https://www.agmarknet.gov.in/DailyDataEntry/Docs/SOP_DEO.pdf) · [OGD help](https://www.data.gov.in/help) · [Previous authenticated evidence](ENHANCEMENT_C_API_CONTINUATION_REPORT.md)

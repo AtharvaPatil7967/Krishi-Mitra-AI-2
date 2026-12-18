@@ -1,0 +1,16 @@
+# Vision model comparison and promotion
+
+The champion remains `20261118T050148Z-30a6a2cc`, checksum `5664a34d2343322d0d28f95ce938c86f358a0b97094fc293d71bcaee720fc7b7`. It uses the ImageNet-pretrained MobileNetV3-small convolutional backbone, frozen feature extraction and a standardized linear head. The pipeline uses decoded RGB, EXIF orientation and the pinned ImageNet resize, crop and normalization transform. The original training applied no augmentation, selected on grouped validation and compared a color-histogram baseline. [Original model comparison](ENHANCEMENT_B_MODEL_COMPARISON.md)
+
+The seven outputs are healthy, early blight and late blight for potato, and healthy, bacterial spot, early blight and late blight for tomato. Existing acceptance uses a validation-selected maximum softmax threshold of 0.852632, a training-derived minimum pixel standard deviation and optional crop consistency. The runtime now also catches severely dark, bright and nearly featureless photos before running inference. The checkpoint and serving threshold remain the same.
+
+| Candidate | Evidence | Status |
+|---|---|---|
+| Existing MobileNetV3-small checkpoint | Historical internal and external outcomes reproduced. The independent-source potato pilot exposed additional field failures. | Active research-only champion. |
+| Same weights with offline temperature scaling | Improves ECE and Brier on the small historical PlantDoc sample and worsens both on the internal test. | Offline calibration experiment. No serving promotion. |
+| Entropy and class centroid scoring | Historical held-out ranking diagnostics. Independent unknown diseases, sites and non-leaf coverage remain inadequate. | Offline diagnostics. No serving gate changes. |
+| Retrained or fine-tuned challenger | No independently reviewed whole-taxonomy and negative cohorts with capture groups. | No challenger trained or promoted. |
+
+The intake validator supports version 2 manifests with separate calibration, development and external partitions. It checks reviewed rights and permitted usage, exact taxonomy, bytes, cross-partition capture groups and study separation, and near duplicates. Use `scripts/vision_phase_b.py` to audit a manifest and score registered paired prediction files through the existing comparison protocol. Reserve a separately controlled external holdout and register acceptance criteria before fitting a challenger.
+
+For a historical frozen-head reproduction, `scripts/train_vision.py --output <private-local-directory>` now writes a separate candidate manifest and checkpoint. An approved field run supplies both `--field-manifest` and `--image-root`. It audits the source and grouping, fits only on historical training plus reviewed field training, and selects on the corresponding development groups. Review of overlap may fingerprint frozen source bytes, and no historical test or external image is used for feature extraction, selection or serving calibration in the field training run. It leaves model selectors untouched. A future approved field challenger should register training splits, augmentation scope, model identity, calibrator and CPU budget before scoring. Promotion requires a separate reviewed selector change. Rollback uses the preserved champion selector and its checksum. [Registered evaluation and thresholds](ENHANCEMENT_B_EVALUATION_PROTOCOL.md)

@@ -1,0 +1,17 @@
+@import './SellingPlanner.css';
+
+.farm-review-dialog { inline-size:58rem; }
+.farm-review-dialog fieldset { padding:.65rem; border:1px solid #bfd0bf; margin:.65rem 0; border-radius:.55rem; }
+.farm-review-dialog textarea { display:block; inline-size:min(100%,42rem); min-block-size:4.5rem; resize:vertical; }
+.farm-review-choices { display:flex; gap:.45rem .8rem; flex-wrap:wrap; margin:.85rem 0; }
+.farm-review-choices label { display:flex; align-items:center; gap:.35rem; min-block-size:44px; }
+.farm-review-dialog summary { margin-block:.5rem; }
+.farm-review-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.65rem; }
+.farm-review-card,.farm-review-checks { padding:.7rem; background:#f3f6ec; border:1px solid #bfd0bf; border-radius:.55rem; overflow-wrap:anywhere; }
+.farm-review-card h4 { margin:.1rem 0; }
+.farm-review-card,.farm-review-enter { animation:farm-review-fade 160ms ease-out; }
+.farm-review-sources { padding-inline-start:1.35rem; overflow-wrap:anywhere; }
+.farm-review-dialog .farm-review-inputs,.farm-review-dialog .weather-form { min-inline-size:0; }
+.farm-review-attached { padding:.5rem; border-inline-start:3px solid #55795f; margin-block:.5rem; }
+@keyframes farm-review-fade { from { opacity:.5; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .farm-review-card,.farm-review-enter { animation:none; } }

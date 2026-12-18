@@ -1,0 +1,20 @@
+{
+  "validation": {
+    "n": 216,
+    "ECE_10_bins": 0.05832640054049314,
+    "multiclass_brier": 0.1999510614121796,
+    "note": "Raw uncalibrated softmax; small-sample ECE is descriptive, not calibration certification."
+  },
+  "test": {
+    "n": 344,
+    "ECE_10_bins": 0.029458018582920704,
+    "multiclass_brier": 0.13660990431388167,
+    "note": "Raw uncalibrated softmax; small-sample ECE is descriptive, not calibration certification."
+  },
+  "external": {
+    "n": 44,
+    "ECE_10_bins": 0.4560103741559115,
+    "multiclass_brier": 0.98669610022781,
+    "note": "Raw uncalibrated softmax; small-sample ECE is descriptive, not calibration certification."
+  }
+}

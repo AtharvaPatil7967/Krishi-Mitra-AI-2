@@ -1,0 +1,7 @@
+# Phase E private dashboard consistency
+
+The Phase D snapshot section was populated. Overview used only `section.metrics.length` for the column labelled “Records”. The raw snapshot holds zero typed metric records for this section, two evidence tables and seven rows. “Ranking comparison” has two ranker rows. “Independent and hosted scope” has five status rows. The study used eight curated English development questions, four answerable and four unsupported. Question counts are documented in the evaluation and differ from table row counts.
+
+The revised Overview shows typed metrics, tables and table rows. It labels capture time separately from the runtime that produced the inherited evidence. The new derived snapshot retains the original Stage 12 evidence environment, CPython 3.11.0, under `versions`, and explicitly identifies the inherited Stage 12 run. New derived snapshots record their generation runtime in optional metadata. The Phase E verification copy recorded CPython 3.13.18. That is also the verified local candidate runtime, established independently by the deployment rehearsal.
+
+A newly generated private copy reused the existing Phase D retrieval payload. The Stage 12 and Phase D original files matched their pre-run file hashes after generation. Previously rendered HTML stays historical. Operator outputs remain inside the protected, non-public evaluation directory. [Phase D results](ENHANCEMENT_D_FINAL_REPORT.md) · [Verification](ENHANCEMENT_E_TEST_REPORT.md)

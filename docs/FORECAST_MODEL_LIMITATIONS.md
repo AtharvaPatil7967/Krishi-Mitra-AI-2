@@ -1,0 +1,9 @@
+# Forecast model limitations
+
+The retrospective archive has observation dates and later collection times. It cannot establish when an original report or correction became available. Results from the final Phase G window used no final labels for fitting or selection, but dates overlap previous Stage 4 work on some series. Use the results as historical research evidence.
+
+Coverage reflects observed report-origin dates and exact targets within the archive envelope. Excluded gaps include missing target reports and dates beyond the observed span. Markets and grades differ in density. Some exact series have too few pairs to evaluate deployment performance. The standard seasonal reference uses a 365-day lag with an exact archived date, so its scores require a paired subset.
+
+The selected research models did not meet the preregistered promotion threshold. Nominal residual ranges are wide and under-cover volatile outcomes at shorter horizons. No coverage claim applies to current or future mandi prices. The existing replay champion remains the only served model. Forecasts, arrivals, buy/sell guidance and automatic financial inputs await evidence and separate authorization.
+
+The Phase C prospective protocol still requires confirmed exact series and units, seven distinct eligible reports before issue, a minimum 90-calendar-day window, and at least 30 realized paired targets per intended series and horizon. Frozen issues must carry source-revision and receipt lineage. The original published-only view is empty and provides zero eligible live issues or target pairs for this phase. The 28-day horizon was tested historically. It requires separately preregistered prospective coverage before promotion. [Prospective protocol](ENHANCEMENT_C_PROSPECTIVE_PROTOCOL.md) · [Uncertainty evaluation](FORECAST_UNCERTAINTY_REPORT.md)

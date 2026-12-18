@@ -1,0 +1,24 @@
+.finance-panel { margin-block:1rem; padding:clamp(.65rem,2vw,1rem); border:1px solid #b9c7b8; border-radius:.65rem; background:#fbfbf4; color:#21372a; }
+.finance-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap:.6rem; margin-block:1rem; }
+.finance-metrics>div { min-width:0; padding:.6rem; border:1px solid #bbc9b8; border-radius:.5rem; background:#f2f5e9; overflow-wrap:anywhere; }
+.finance-metrics dt { font-size:.9rem; }
+.finance-metrics dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.finance-actions { display:flex; flex-wrap:wrap; gap:.25rem; margin-block:.65rem; }
+.finance-actions button[aria-pressed=true] { border-width:2px; }
+.finance-entry { padding:.6rem 0; border-block-start:1px solid #b9c7b8; overflow-wrap:anywhere; }
+.finance-form>.finance-update { border-inline-start:3px solid #35694b; padding-inline-start:.6rem; }
+.finance-meter,.finance-chart meter { inline-size:min(100%, 23rem); display:block; accent-color:#336748; }
+.finance-chart { padding-inline-start:1.25rem; }
+.finance-chart li { margin-block:.5rem; }
+.finance-meter::-webkit-progress-value,.finance-chart meter::-webkit-meter-optimum-value { transition:inline-size 160ms ease-out; }
+.finance-alerts { border-inline-start:3px solid #976734; padding:.65rem .75rem .65rem 1.7rem; background:#f3e9d7; }
+.finance-loading span { display:block; inline-size:min(80%, 13rem); block-size:.6rem; background:#d8e2d4; border-radius:.3rem; }
+.finance-links { grid-column:1/-1; }
+.finance-form .finance-check { display:flex; align-items:center; gap:.6rem; min-height:44px; }
+.finance-form .finance-check input { width:1.15rem; min-height:0; height:1.15rem; }
+.finance-update,.finance-entry,.finance-chart li { animation:finance-fade 150ms ease-out; }
+@keyframes finance-fade { from {opacity:.65;} to {opacity:1;} }
+@media(prefers-reduced-motion:reduce) {
+  .finance-update,.finance-entry,.finance-chart li { animation:none; }
+  .finance-meter::-webkit-progress-value,.finance-chart meter::-webkit-meter-optimum-value { transition:none; }
+}

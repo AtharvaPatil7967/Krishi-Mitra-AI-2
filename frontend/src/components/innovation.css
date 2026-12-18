@@ -1,0 +1,9 @@
+.innovation {padding:1rem; border:1px solid #799884; border-radius:1rem; margin-block:1rem; overflow-wrap:anywhere; min-width:0}
+.innovation fieldset {min-width:0; padding:.7rem; margin-block:.65rem}
+.innovation-fields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.75rem}
+.innovation label {display:block; text-transform:capitalize; margin-block:.3rem}
+.innovation :is(input:not([type=checkbox]),select,textarea,meter) {display:block;width:100%;min-width:0;box-sizing:border-box}
+.innovation meter {height:1.5rem;accent-color:#146b46}
+@media(prefers-reduced-motion:no-preference){.innovation article{animation:innovation-arrive .2s ease-out}}
+@keyframes innovation-arrive{from{opacity:.65;transform:translateY(3px)}}
+

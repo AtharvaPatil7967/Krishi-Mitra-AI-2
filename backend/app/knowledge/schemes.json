@@ -1,0 +1,42 @@
+[
+  {
+    "code": "pm-kisan",
+    "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "department": "Department of Agriculture and Farmers Welfare, Government of India",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2225989&lang=1&reg=3",
+    "application_url": "https://www.pmkisan.gov.in/",
+    "geography": "India",
+    "purpose": "Income support for landholding farmer families.",
+    "benefits": "The ministry describes ₹6,000 per year in three equal instalments.",
+    "eligibility": "Landholding farmer families are subject to exclusions. State and Union Territory authorities identify beneficiaries.",
+    "documents": null,
+    "application": "Use New Farmer Registration on the official portal. Existing applicants can use Know Your Status.",
+    "effective_from": null,
+    "effective_to": null,
+    "verified_on": "2026-11-18",
+    "published_on": "2026-02-10",
+    "verified_at": "2026-11-18T13:08:35Z",
+    "section": "PM-KISAN Instalments",
+    "keywords": "central income support cash instalment payment kisan samman nidhi"
+  },
+  {
+    "code": "maha-micro-irrigation",
+    "title": "Pradhan Mantri Krishi Sinchayee Yojana — Per Drop More Crop (Micro-irrigation)",
+    "department": "Department of Agriculture, Government of Maharashtra",
+    "url": "https://mahadbt.maharashtra.gov.in/Farmer/SchemeData/SchemeData?str=E9DDFA703C38E51AC7B56240D6D84F28",
+    "application_url": "https://mahadbt.maharashtra.gov.in/Farmer/AgriLogin/AgriLogin",
+    "geography": "Maharashtra",
+    "purpose": "Supports more efficient water use through micro-irrigation.",
+    "benefits": "The portal lists assistance rates of 55% for small and marginal farmers and 45% for other farmers. Check which costs qualify on the portal.",
+    "eligibility": "The portal lists a five-hectare limit, power connection conditions and restrictions for parcels that previously received support.",
+    "documents": "The department lists 7/12 and 8-A land records, an electricity bill, the irrigation set invoice and the pre-sanction letter. Additional documents may depend on category.",
+    "application": "Start on the MahaDBT Farmer portal and check pre-sanction requirements before purchase.",
+    "effective_from": null,
+    "effective_to": null,
+    "verified_on": "2026-11-18",
+    "published_on": null,
+    "verified_at": "2026-11-18T13:08:35Z",
+    "section": "About Scheme, Eligibility and Documents Required",
+    "keywords": "maharashtra state mahadbt drip sprinkler irrigation subsidy per drop more crop pmksy"
+  }
+]

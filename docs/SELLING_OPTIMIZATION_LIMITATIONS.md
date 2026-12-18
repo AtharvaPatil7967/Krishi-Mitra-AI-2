@@ -1,0 +1,9 @@
+# Selling planner limitations
+
+- Outputs are hypothetical and unsaved. They depend on the farmer’s prices, costs, grade assumptions, loss estimates and payment terms. No real-farm income or decision-quality improvement was measured.
+- Each option models one trip, one delivery date and one payment date. Add another option for a separate trip or date. Daily transport uses delivered kg. All delayed stock is assumed to enter storage at the start. Multi-stage replenishment, route choice and uncertain or partial payments need additional evidence and modeling.
+- Manual alternatives identify a destination by the farmer-entered name. Reuse the same name for a shared market cap. Archive markets use exact catalog IDs, while published markets use their state, district and market names. Shared identity across sources requires a reviewed crosswalk.
+- The objective values only net sale proceeds. Retained stock has no monetary value in the objective. A chosen lot size may leave a remainder or make a constraint infeasible even if continuous splitting would fit. Constraints are never relaxed.
+- The official publication view currently contains zero rows. Archived observations are what-if references. Actual current prices, route quotes, storage spoilage evidence and independently validated distributions remain unavailable through this planner. Historical prediction intervals have no role in the sensitivity analysis.
+- The original developer database runs migration `0004`. The manual planner can run there. Farm-linked finance requires a verified `0005` database. Verification used an isolated restored package under the existing authorization boundary.
+- Workload measurements are from the local CPU and loopback rehearsal. Farmer-language review, independent device testing and production readiness remain open.

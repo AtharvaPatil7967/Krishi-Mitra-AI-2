@@ -1,0 +1,67 @@
+import { expect,test } from '@playwright/test'
+import { scanAccessibility } from './accessibility'
+
+test('mobile action review uses exact archived records and reviewed scheme references',async({page})=>{
+  await page.setViewportSize({width:360,height:820})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('/#assistant')
+  const trigger=page.getByRole('button',{name:'Open Farm Action Center'})
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+  const dialog=page.getByRole('dialog',{name:'Farm Action Center'})
+  await expect(dialog.getByRole('heading',{name:'Farm Action Center'})).toBeFocused()
+  await dialog.getByLabel('Farm review question').fill('What benefits does PM-KISAN describe?')
+  await dialog.getByLabel('Archived prices',{exact:true}).check()
+  await dialog.getByLabel('Government schemes',{exact:true}).check()
+  await dialog.getByLabel('Review crop').selectOption('tomato')
+  await dialog.getByLabel('First archived mandi').fill('Pune (Pimpri)')
+  await dialog.getByLabel('Second archived mandi (optional)').fill('Pune (Moshi)')
+  await dialog.getByLabel('Archived variety').fill('local')
+  await dialog.getByLabel('Archived grade').fill('FAQ')
+  await dialog.getByLabel('Archived observation date').fill('2024-10-06')
+  const started=performance.now()
+  await dialog.getByRole('button',{name:'Preview farm review'}).click()
+  await expect(dialog.getByRole('heading',{name:'Review ready'})).toBeVisible()
+  console.log('farm manager mobile review ms',Math.round(performance.now()-started))
+  await expect(dialog.getByRole('status')).toContainText('unsaved')
+  await expect(dialog.getByRole('heading',{name:'Review the dated mandi records'})).toBeVisible()
+  await expect(dialog.getByRole('heading',{name:'Review official scheme information'})).toBeVisible()
+  await dialog.getByText('Which checks contributed?',{exact:true}).click()
+  await expect(dialog.getByText(/First mandi.*2024-10-06.*Grade FAQ/)).toBeVisible()
+  await expect(dialog.getByRole('link',{name:'Historical source'})).toHaveCount(2)
+  await expect(dialog.getByRole('link',{name:/PM-KISAN/i})).toBeVisible()
+  expect(await dialog.locator('.farm-review-card').first().evaluate(node=>getComputedStyle(node).animationName)).toBe('none')
+  expect(await dialog.evaluate(node=>node.scrollWidth<=node.clientWidth+1)).toBeTruthy()
+  await scanAccessibility(page,'Expanded Farm Action Center on a 360 CSS pixel viewport')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+})
+
+test('a pending farm review can be cancelled and an incomplete request can be retried',async({page})=>{
+  await page.goto('/#assistant')
+  await page.getByRole('button',{name:'Open Farm Action Center'}).click()
+  const dialog=page.getByRole('dialog',{name:'Farm Action Center'})
+  await dialog.getByLabel('Selling options',{exact:true}).check()
+  let release:()=>void=()=>{}
+  const gate=new Promise<void>(resolve=>{release=resolve})
+  const pattern='**/api/v1/decisions/farm-manager?stream=true'
+  let connect:()=>void=()=>{}
+  const connected=new Promise<void>(resolve=>{connect=resolve})
+  await page.route(pattern,async route=>{
+    connect()
+    await gate
+    await route.abort().catch(()=>undefined)
+  },{times:1})
+  const submit=dialog.getByRole('button',{name:'Preview farm review'})
+  await submit.click()
+  await connected
+  await dialog.getByRole('button',{name:'Cancel farm review'}).click()
+  await expect(dialog.getByRole('status')).toContainText('Review cancelled')
+  release()
+  await page.unroute(pattern)
+  await submit.click()
+  await expect(dialog.getByRole('heading',{name:'More information needed'})).toBeVisible()
+  await dialog.getByText('Which checks contributed?',{exact:true}).click()
+  await expect(dialog.getByRole('region',{name:'Selling scenarios'}).getByText(/Use the selling planner to enter lot size/)).toBeVisible()
+})

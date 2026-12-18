@@ -1,0 +1,12 @@
+# Separate local model acquisition and integration request · pending
+
+The current provider in backend/app/agents/provider.py is configured for disabled operation in the rehearsal. The local test harness in scripts/k2_agents.py checks structured proposals and counterexamples. Existing deterministic text supplies the comparison arm. There is no genuine model evaluation in this release.
+
+**Decision requested separately** — authorize evaluation of one license-reviewed, checksum-pinned, CPU-compatible GGUF instruction model in an isolated test harness. Consider a 1–2B parameter multilingual model at Q4 or Q5 first, with a 3B Q4 model as the second comparison only if measurements allow it. These are sizing classes, with no approved model or publisher yet.
+
+1. Record upstream revision, conversion provenance, author, model card, license covering weights, redistribution, intended use, tokenizer and runtime. Reject missing provenance, custom remote code or incompatible terms. Request a named download, byte cap and storage path on D before acquisition.
+2. Four bits per parameter implies roughly 0.5–1.5 GB raw payload for 1–3B. Reserve 6 GiB disk for one trial and up to 4 GiB process RAM for weights, context and runtime. These are planning limits. Benchmark two CPU threads first on this 16 GiB host, with Docker workload controlled. Start with 2,048 total tokens including 256 output tokens and enforce smaller input limits before truncation. Measure actual peak, startup, tokens/s, first event, full median and P95, cancellation and failure recovery. Stop on paging pressure.
+3. Run offline in a separate unprivileged process. Deny filesystem tools, network, credentials, raw photos and direct SQL. Send only consented, minimal synthetic facts. Cap steps and deadlines. Parse a closed JSON schema with allowlisted tools and evidence IDs. The server binds the owner and validates the dependency graph, numeric values, citations and permissions. Fail closed on injection, unsupported claims or malformed output.
+4. Compare deterministic routing alone, retrieval alone and model-assisted proposals on identical frozen EN/HI/MR prompts. Score exact routes, missed tools, grounded statements, refusal, privacy leaks, unsafe advice, financial consistency and latency. Require native reviewers and independent domain assessment. Reject any authorization escape, fabricated source or silent financial mutation. Retain deterministic fallback and a kill switch.
+
+No download, runtime installation, network permission or provider activation is included.

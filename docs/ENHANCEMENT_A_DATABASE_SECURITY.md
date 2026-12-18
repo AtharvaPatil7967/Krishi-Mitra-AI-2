@@ -1,0 +1,7 @@
+# Phase A database security
+
+The rehearsal initializes a separate SCRAM cluster, restores the reviewed snapshot and provisions km_runtime. The harness checks login attributes and zero owned application tables. It requires denial of schema creation, table creation, UPDATE on the Alembic marker and DELETE on historical prices. It then exercises market, forecast, retrieval, selling, screening and assistant requests. A real weather acquisition must increase the weather snapshot count.
+
+The isolated operator identity creates, restores and migrates the database. The serving role only reads required tables and inserts sources, acquisitions and weather snapshots. Credentials are passed through the server environment and temporary private bootstrap file. Request and performance logs carry no connection string. The frontend's public setting is its API base path. The development role was outside this provisioning run.
+
+An approved staging host needs separate migration, serving, backup and break-glass logins. Configure SCRAM and verify PostgreSQL network binding from the real topology. Provision grants using the rehearsal as a starting point, rotate secret material and repeat the denial and legitimate workflow checks with the deployed user. Use a dedicated backup credential that cannot act as the service owner, and exercise recovery with its own operator identity. The disposable rehearsal uses the bootstrap admin for restoration. [Exact grants](DATABASE_RUNTIME_ROLES.md) · [Test report](ENHANCEMENT_A_TEST_REPORT.md)
