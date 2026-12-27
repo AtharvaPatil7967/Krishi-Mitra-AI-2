@@ -3,7 +3,7 @@ const python = process.env.KM_STAGE13_CANDIDATE === '1' ? String.raw`..\.local\s
 const rehearsal = process.env.KM_STAGE13_PACKAGE
 if (rehearsal && !/^[0-9a-f]{32}$/.test(rehearsal)) throw new Error('Invalid rehearsal identifier')
 const backend = rehearsal ? '../.local/staging/' + rehearsal + '/package/backend' : '../backend'
-const apiCommand=rehearsal
+const apiCommand=rehearsal || process.env.KM_STAGE13_WEATHER_REPLAY === '1'
   ? python + ` ../deploy/rehearsal_weather.py browser ${backend}`
   : python + ` ../deploy/rehearsal_weather.py browser-disabled ${backend}`
 export default defineConfig({

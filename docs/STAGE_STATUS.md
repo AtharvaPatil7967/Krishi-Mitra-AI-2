@@ -1,5 +1,9 @@
 # Stage status â€” Krishi Mitra AI
 
+## DEP.2 staging preparation - 27 December 2026
+
+[Local verification](DEP2_IMPLEMENTATION_REPORT.md) passed 540 tests with no skips. Free synthetic staging authorized subject to capacity. Account access, provisioning and live acceptance pending. No transfer or DEP.3.
+
 ## DEP.1 managed hosting preparation - 27 December 2026
 
 [Execution report](DEP1_IMPLEMENTATION_REPORT.md) and [cloud plan](CLOUD_DEPLOYMENT_PLAN.md). Local verification completed with documented skips. Docker relocation remains unconfirmed. No deployment or DEP.2 authorization. Earlier entries below record prior checkpoints.

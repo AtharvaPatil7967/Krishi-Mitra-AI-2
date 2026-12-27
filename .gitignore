@@ -91,3 +91,7 @@ uploads/
 secrets/
 *.env.*
 !**/.env.example
+*.sealed
+.supabase/
+supabase/.temp/
+*.pgpass
