@@ -40,7 +40,10 @@ def sql(db, statement, **params):
 
 def local_settings(request):
     settings = request.app.state.settings
-    if request.url.hostname not in LOOPBACK:
+    if settings.managed_cloud:
+        if request.url.hostname not in settings.trusted_hosts:
+            raise HTTPException(403, "Unrecognized API host.")
+    elif request.url.hostname not in LOOPBACK:
         raise HTTPException(403, "My Farm is available on this device only.")
     return settings
 
@@ -48,7 +51,9 @@ def local_settings(request):
 def mutation(request: Request):
     settings = local_settings(request)
     origin = request.headers.get("origin")
-    allowed = set(settings.cors_origins) | {f"{request.url.scheme}://{request.url.netloc}"}
+    allowed = set(settings.cors_origins)
+    if not settings.managed_cloud:
+        allowed.add(f"{request.url.scheme}://{request.url.netloc}")
     if origin not in allowed or request.headers.get("x-km-farm") != "1":
         raise HTTPException(403, "Refresh My Farm before sending changes.")
 
@@ -57,7 +62,7 @@ def mutation(request: Request):
 def connection(request, *, authenticated=True, snapshot=False):
     settings = local_settings(request)
     url = settings.farm_database_url or settings.database_url
-    if not url or make_url(url).host not in LOOPBACK:
+    if not url or (not settings.managed_cloud and make_url(url).host not in LOOPBACK):
         raise HTTPException(503, "My Farm database is unavailable.")
     try:
         with farm_engine(url).begin() as db:

@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     database_url: str | None = Field(default=None, repr=False)
     farm_database_url: str | None = Field(default=None, repr=False)
     farm_secure_cookie: bool = False
+    managed_cloud: bool = False
     data_gov_api_key: str | None = Field(default=None, repr=False)
     vision_prewarm: bool = True
     weather_cache_seconds: int = 900
@@ -48,6 +49,29 @@ class Settings(BaseSettings):
 
     @model_validator(mode='after')
     def check_worker_count(self):
+        if self.managed_cloud:
+            from sqlalchemy.engine import make_url
+            if (self.docs_enabled or not self.farm_secure_cookie or len(self.cors_origins) != 1
+                    or not self.cors_origins[0].startswith("https://")
+                    or len(self.trusted_hosts) != 1 or "." not in self.trusted_hosts[0]
+                    or self.trusted_hosts[0] == "127.0.0.1"):
+                raise ValueError("Managed hosting requires one explicit HTTPS origin, one API host, secure cookies and disabled docs.")
+            for raw in (self.database_url, self.farm_database_url):
+                try:
+                    url = make_url(raw)
+                    valid = (url.drivername == "postgresql+psycopg" and url.port == 5432
+                             and re.fullmatch(r"db\.[a-z0-9]+\.supabase\.co", url.host or "")
+                             and url.database and url.password and url.username == "km_runtime"
+                             and set(url.query) == {"sslmode", "sslrootcert"}
+                             and url.query["sslmode"] == "verify-full"
+                             and isinstance(url.query["sslrootcert"], str)
+                             and url.query["sslrootcert"].startswith("/"))
+                except Exception:
+                    valid = False
+                if not valid:
+                    raise ValueError("Managed database requires restricted direct PostgreSQL with verified TLS.")
+            if self.database_url != self.farm_database_url:
+                raise ValueError("Managed services require the same restricted database.")
         if os.environ.get('WEB_CONCURRENCY', '1') != '1':
             raise ValueError('Local session storage requires one backend worker.')
         return self

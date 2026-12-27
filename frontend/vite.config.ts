@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -8,9 +8,16 @@ function browserPolicy(): Plugin {
     name: 'farmer-dashboard-content-policy',
     apply: 'build',
     configResolved(config) {
-      const base = config.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
+      const base = config.env.VITE_API_BASE_URL || '/'
+      if (loadEnv(config.mode, config.root, "VERCEL").VERCEL && !/^https:\/\/[a-z0-9.-]+\/?$/.test(base)) {
+        throw new Error('Set VITE_API_BASE_URL to the HTTPS API origin for Vercel.')
+      }
+      if (/[\\\s]/.test(base)) throw new Error('Invalid API base URL.')
       if (base.startsWith('/') && !base.startsWith('//')) return
       const url = new URL(base)
+      if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) {
+        throw new Error('Remote APIs require HTTPS.')
+      }
       if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
         throw new Error('Configure a credential-free HTTP(S) API base URL.')
       }

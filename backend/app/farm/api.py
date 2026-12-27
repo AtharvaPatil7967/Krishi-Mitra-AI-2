@@ -17,6 +17,8 @@ CHANGE = [Depends(mutation)]
 
 @router.post("/auth/register", response_model=Acknowledgement, status_code=202, dependencies=CHANGE)
 def register(request: Request, item: Registration):
+    if request.app.state.settings.managed_cloud:
+        raise HTTPException(403, "Registration is closed for managed staging.")
     rate_limit(request,item.username)
     with connection(request, authenticated=False) as db:
         hashed = password_hash(item.password.get_secret_value())

@@ -1,5 +1,9 @@
 # Stage status â€” Krishi Mitra AI
 
+## DEP.1 managed hosting preparation - 27 December 2026
+
+[Execution report](DEP1_IMPLEMENTATION_REPORT.md) and [cloud plan](CLOUD_DEPLOYMENT_PLAN.md). Local verification completed with documented skips. Docker relocation remains unconfirmed. No deployment or DEP.2 authorization. Earlier entries below record prior checkpoints.
+
 ## L.0.3 recovery checkpoint · 18 December 2026, 17:20 IST
 
 All nine volume recovery checks passed. The operator has clearance for the single Desktop location change. Post-move verification and service restoration remain pending. No L.1 work.
